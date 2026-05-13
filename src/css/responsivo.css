@@ -1,0 +1,152 @@
+/* ===================================== */
+/* RESPONSIVO CELULAR */
+/* ===================================== */
+
+@media (max-width: 768px) {
+
+    /* BODY */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* TOPO */
+    .nome {
+        padding: 12px;
+    }
+
+    .nome h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    /* NAVBAR */
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .navbar-toggler {
+        background-color: #ff5e00;
+        border: none;
+    }
+
+    .navbar-collapse {
+        margin-top: 15px;
+    }
+
+    .nav-link {
+        padding: 10px 0;
+    }
+
+    /* BUSCA */
+
+    .d-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+
+    .btn-outline-success {
+        width: 100%;
+    }
+
+    /* CAROUSEL */
+
+    .carousel {
+    margin-bottom: 20px;
+}
+
+    .carousel-item img {
+        height: 220px;
+        border-radius: 0;
+        object-position: center;
+    }
+
+    /* TÍTULOS */
+
+    .container h2 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    /* FILMES */
+
+    .row {
+        row-gap: 15px;
+    }
+
+    .col-md-3 {
+        width: 50%;
+    }
+
+    .img-fluid {
+        border-radius: 8px;
+    }
+
+    .img-fluid:hover {
+        transform: scale(1.03);
+    }
+
+    /* FOOTER */
+
+    footer {
+        margin-top: 50px;
+    }
+
+    #rodape {
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        opacity: 0.10;
+    }
+
+    .footer {
+        padding: 40px 15px;
+    }
+
+    .footer h3 {
+        font-size: 1.5rem;
+    }
+
+    .footer h4 {
+        font-size: 0.95rem;
+    }
+
+    .descricao-footer {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .cta {
+        font-size: 1rem;
+    }
+
+    .contato p {
+        font-size: 0.9rem;
+    }
+
+    /* REDES SOCIAIS */
+
+    .redes-sociais-footer {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .redes-sociais-footer a i {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    /* COPYRIGHT */
+
+    .copy {
+        text-align: center;
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+}

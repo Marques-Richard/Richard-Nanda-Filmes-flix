@@ -1,0 +1,469 @@
+/* BODY */
+body {
+    background-color: #0f0f0f;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* TÍTULO */
+.nome {
+    background: linear-gradient(to right, #ff4d00, #ff7b00);
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.nome h1 {
+    color: white;
+
+    font-family: 'Bebas Neue', sans-serif;
+
+    font-size: 3rem;
+
+    letter-spacing: 3px;
+
+    margin: 0;
+
+    text-shadow:
+        0 0 10px rgba(255, 94, 0, 0.8),
+        0 0 20px rgba(255, 94, 0, 0.5);
+}
+
+/* NAVBAR */
+.cor1 {
+    background-color: #141414 !important;
+    padding: 15px;
+}
+
+.navbar-brand {
+    color: #ff5e00 !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: white !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #ff5e00 !important;
+}
+
+/* INPUT SEARCH */
+.form-control {
+    background-color: #1f1f1f;
+    border: none;
+    color: white;
+}
+
+.form-control:focus {
+    background-color: #1f1f1f;
+    color: white;
+    box-shadow: none;
+}
+
+.btn-outline-success {
+    border-color: #ff5e00;
+    color: #ff5e00;
+}
+
+.btn-outline-success:hover {
+    background-color: #ff5e00;
+    color: white;
+    border-color: #ff5e00;
+}
+
+/* CAROUSEL */
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* TÍTULOS DAS SEÇÕES */
+.container h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    border-left: 5px solid #ff5e00;
+    padding-left: 10px;
+}
+
+/* GRID FILMES */
+.row {
+    row-gap: 20px;
+}
+
+/* IMAGENS */
+.img-fluid {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* HOVER */
+.img-fluid:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* ESPAÇAMENTO */
+.container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff5e00;
+    border-radius: 10px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+
+    .carousel-item img {
+        height: 250px;
+    }
+
+    .nome h1 {
+        font-size: 1.5rem;
+    }
+
+    .container h2 {
+        font-size: 1.5rem;
+    }
+
+    .img-fluid:hover {
+        transform: scale(1.02);
+    }
+}
+
+.carousel-item::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #000, transparent);
+}
+
+.pesquisa {
+    border-radius: 30px;
+    padding-left: 15px;
+}
+
+.btn-busca {
+    background-color: #ff5e00;
+    color: white;
+    border-radius: 30px;
+    padding: 8px 20px;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-busca:hover {
+    background-color: #ff7b00;
+}
+
+/* CONTAINER HORIZONTAL */
+.filmes-scroll {
+    display: flex;
+    gap: 15px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+
+    padding: 20px 0;
+}
+
+/* REMOVE SCROLLBAR */
+.filmes-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* CARD */
+.filme-card {
+    min-width: 220px;
+    flex: 0 0 auto;
+
+    transition: 0.3s;
+}
+
+/* IMAGEM */
+.filme-card img {
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* HOVER ESTILO NETFLIX */
+.filme-card:hover {
+    transform: scale(1.08);
+    z-index: 10;
+}
+
+.filme-card img:hover {
+    box-shadow: 0 0 20px rgba(255, 94, 0, 0.8);
+}
+
+
+
+/* FOOTER */
+
+footer {
+    position: relative;
+
+    margin-top: 80px;
+
+    background: #0b0b0b;
+
+    color: white;
+
+    overflow: hidden;
+
+    border-top: 2px solid #ff5e00;
+}
+
+/* IMAGEM FUNDO */
+
+#rodape {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    opacity: 0.18;
+
+    z-index: 1;
+}
+
+/* CONTAINER */
+
+footer {
+    min-height: 500px;
+}
+
+.footer {
+    position: relative;
+    z-index: 2;
+
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TÍTULOS */
+
+.footer h3 {
+    font-size: 2.2rem;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.footer h4 {
+    color: #ff5e00;
+
+    font-weight: 400;
+
+    margin-bottom: 20px;
+}
+
+/* TEXTO */
+
+.descricao-footer {
+    max-width: 600px;
+
+    color: #cfcfcf;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+/* CTA */
+
+.cta {
+    color: #00d4ff;
+
+    font-weight: bold;
+
+    margin-bottom: 25px;
+
+    font-size: 1.1rem;
+}
+
+/* CONTATO */
+
+.contato p {
+    margin: 5px 0;
+
+    color: #e0e0e0;
+}
+
+/* REDES */
+
+.redes-sociais-footer {
+    list-style: none;
+
+    display: flex;
+
+    gap: 20px;
+
+    padding: 0;
+
+    margin-top: 30px;
+}
+
+/* ÍCONES */
+
+.redes-sociais-footer a {
+    text-decoration: none;
+}
+
+.redes-sociais-footer a i {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    color: white;
+
+    font-size: 24px;
+
+    transition: 0.3s;
+}
+
+/* HOVER GERAL */
+
+.redes-sociais-footer a:hover i {
+    transform: scale(1.12);
+}
+
+/* LINKEDIN */
+
+.redes-sociais-footer .linkedin:hover i {
+    background: #0A66C2;
+    border-color: #0A66C2;
+}
+
+/* WHATSAPP */
+
+.redes-sociais-footer .whatsapp:hover i {
+    background: #25D366;
+    border-color: #25D366;
+}
+
+/* GITHUB */
+
+.redes-sociais-footer .github:hover i {
+    background: #171515;
+    border-color: #171515;
+}
+
+/* INSTAGRAM */
+
+.redes-sociais-footer .instagram:hover i {
+    background: linear-gradient(
+        45deg,
+        #1877f2,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+    );
+
+    border: none;
+}
+
+/* COPYRIGHT */
+
+.copy {
+    margin-top: 40px;
+
+    color: #9e9e9e;
+
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    #rodape {
+        height: 400px;
+    }
+
+    .footer h3 {
+        font-size: 1.8rem;
+    }
+
+    .footer h4 {
+        font-size: 1rem;
+    }
+
+    .descricao-footer {
+        font-size: 0.95rem;
+    }
+
+    .redes-sociais-footer {
+        gap: 15px;
+    }
+
+    .redes-sociais-footer a i {
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px;
+    }
+}
+
+footer::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.95),
+        rgba(0,0,0,0.65)
+    );
+
+    z-index: 1;
+}
