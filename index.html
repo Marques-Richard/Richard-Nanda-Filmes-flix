@@ -10,35 +10,42 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 
-
-
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-        crossorigin="anonymous"></script>
-
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="./src/css/estilo.css">
-    <link rel="stylesheet" href="./src/css/reset.css">
-    <link rel="stylesheet" href="./src/css/responsivo.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="./src/css/reset.css">
+    <link rel="stylesheet" href="./src/css/estilo.css">
+    <link rel="stylesheet" href="./src/css/responsivo.css">
 
 </head>
 
 <body>
-    <div class="nome text-center">
-        <h1>Richard e Nanda - Filmes</h1>
-    </div>
 
-    <nav class="navbar navbar-expand-lg navbar-light cor1">
+    <!-- ==================== HEADER / TOPO ==================== -->
+    <header class="nome text-center animate__animated animate__fadeInDown">
+        <h1>
+            <i class="fas fa-play" style="color: #ff5e00; margin-right: 10px;"></i>
+            Richard e Nanda - Filmes
+        </h1>
+    </header>
+
+    <!-- ==================== NAVBAR FIXA ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark cor1 sticky-top">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">Richard e Nanda - Filmes</a>
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-film" style="color: #ff5e00; margin-right: 8px;"></i>
+                FR-flix
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll"
                 aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -46,296 +53,667 @@
             <div class="collapse navbar-collapse" id="navbarScroll">
                 <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active" aria-current="page" href="#inicio">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#assistidos">Filmes</a>
+                        <a class="nav-link" href="#assistidos">Assistidos</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarScrollingDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="true">
-                            Opções
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
                             <li><a class="dropdown-item" href="#acao">Ação</a></li>
                             <li><a class="dropdown-item" href="#aventura">Aventura</a></li>
-                            <li><a class="dropdown-item" href="#ficcao-cientifica">Ficçao Científica</a></li>
+                            <li><a class="dropdown-item" href="#ficcao-cientifica">Ficção Científica</a></li>
                             <li><a class="dropdown-item" href="#romance">Romance</a></li>
-                            <li><a class="dropdown-item" href="#assistidos">Assistidos</a></li>
+                            <li><a class="dropdown-item" href="#series">Séries</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item" href="#serie1">Séries</a></li>
+                            <li><a class="dropdown-item" href="#assistidos">✅ Assistidos</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled"></a>
-                    </li>
                 </ul>
-                <form class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Buscar filmes..." aria-label="Buscar">
-
+                <form class="d-flex" id="formBusca" role="search">
+                    <input class="form-control me-2" type="search" id="inputBusca" placeholder="Buscar filmes..."
+                        aria-label="Buscar">
                     <button class="btn btn-outline-success" type="submit">
-                        Buscar
+                        <i class="fas fa-search"></i> Buscar
                     </button>
                 </form>
             </div>
         </div>
     </nav>
 
-    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
-                aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
-                aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
-                aria-label="Slide 3"></button>
+    <!-- ==================== CAROUSEL PRINCIPAL ==================== -->
+    <section id="inicio">
+        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="./src/imagens/posterrSatar Wars.webp" class="d-block w-100" alt="Star Wars">
+                </div>
+                <div class="carousel-item">
+                    <img src="./src/imagens/godzilla-vs-kong.webp" class="d-block w-100" alt="Godzilla vs Kong">
+                </div>
+                <div class="carousel-item">
+                    <img src="./src/imagens/ultimato.webp" class="d-block w-100" alt="Vingadores Ultimato">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
         </div>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="./src/imagens/posterrSatar Wars.webp" class="d-block w-100" alt="...">
+    </section>
+
+    <!-- ==================== SEÇÃO AÇÃO ==================== -->
+    <section class="categoria" id="acao">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-bolt" style="color: #ff5e00; margin-right: 10px;"></i>Ação</h2>
+                <span class="total-filmes">7 filmes</span>
             </div>
-            <div class="carousel-item">
-                <img src="./src/imagens/godzilla-vs-kong.webp" class="d-block w-100" alt="...">
-            </div>
-            <div class="carousel-item">
-                <img src="./src/imagens/ultimato.webp" class="d-block w-100" alt="...">
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-acao">
+                    <div class="filme-card" data-titulo="John Wick 4" data-categoria="acao">
+                        <img src="./src/imagens/ação/JohnWick4BabaYaga.webp" alt="John Wick 4">
+                        <div class="filme-info">
+                            <span class="titulo-filme">John Wick 4</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Fight or Flight" data-categoria="acao">
+                        <img src="./src/imagens/ação/Fight or Flight_.webp" alt="Fight or Flight">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Fight or Flight</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Matrix" data-categoria="acao">
+                        <img src="./src/imagens/ação/matrix.webp" alt="Matrix">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Matrix</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Top Gun" data-categoria="acao">
+                        <img src="./src/imagens/ação/TopGunAsesIndomáveis.webp" alt="Top Gun">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Top Gun</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="The Batman" data-categoria="acao">
+                        <img src="./src/imagens/ação/batman.webp" alt="The Batman">
+                        <div class="filme-info">
+                            <span class="titulo-filme">The Batman</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Missão Impossível" data-categoria="acao">
+                        <img src="./src/imagens/ação/missao-impossivel.webp" alt="Missão Impossível">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Missão Impossível</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Mestres do Universo" data-categoria="acao">
+                        <img src="./src/imagens/ação/heman.webp" alt="Mestres do Universo">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Mestres do Universo</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
-            data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
-            data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
-    </div>
+    </section>
 
-    <br>
-
-    <div class="container text-light" id="acao">
-        <h2>Ação</h2>
-    </div>
-
-    <div class="container filmes-container">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ação/JohnWick4BabaYaga.webp" class="img-fluid" alt="Responsive image">
+    <!-- ==================== SEÇÃO AVENTURA ==================== -->
+    <section class="categoria" id="aventura">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-compass" style="color: #ff5e00; margin-right: 10px;"></i>Aventura</h2>
+                <span class="total-filmes">7 filmes</span>
             </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ação/Fight or Flight_.webp" class="img-fluid" alt="Responsive image">
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-aventura">
+                    <div class="filme-card" data-titulo="Alerta Apocalipse" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/alertaapocalipse.webp" alt="Alerta Apocalipse">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Alerta Apocalipse</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Maze Runner" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/MazeRunnerCorrerouMorrer.webp" alt="Maze Runner">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Maze Runner</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Mortal Kombat" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/MortalKombat.webp" alt="Mortal Kombat">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Mortal Kombat</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="O Senhor dos Anéis" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/osenhordos aneis.webp" alt="O Senhor dos Anéis">
+                        <div class="filme-info">
+                            <span class="titulo-filme">O Senhor dos Anéis</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Homem Aranha Longe de Casa" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/Homem-AranhaLongedeCasa.webp" alt="Homem Aranha Longe de Casa">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Homem Aranha Longe de Casa</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Guardiões da Galaxia Vol.2" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/guardioes-da-galaxia2.webp" alt="Guardiões da Galaxia Vol.2">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Guardiões da Galaxia Vol.2</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Adão Negro" data-categoria="aventura">
+                        <img src="./src/imagens/aventura/adao-negro.webp" alt="Adão Negro">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Adão Negro</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ação/matrix.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ação/TopGunAsesIndomáveis.webp" class="img-fluid" alt="Responsive image">
-            </div>
+        </div>
+    </section>
 
+    <!-- ==================== SEÇÃO FICÇÃO CIENTÍFICA ==================== -->
+    <section class="categoria" id="ficcao-cientifica">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-rocket" style="color: #ff5e00; margin-right: 10px;"></i>Ficção Científica</h2>
+                <span class="total-filmes">7 filmes</span>
+            </div>
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-ficcao">
+                    <div class="filme-card" data-titulo="Devoradores de Estrelas" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/devorradoresDeEstrelas.webp" alt="Devoradores de Estrelas">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Devoradores de Estrelas</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Avatar 3" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/avatar3.webp" alt="Avatar 3">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Avatar 3</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Passageiros" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/passageiros (1).webp" alt="Passageiros">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Passageiros</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Star Wars" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/star-wars-force-awakens-off.webp" alt="Star Wars">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Star Wars</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Jogador nº1" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/jogador-n1.webp" alt="Jogador nº1">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Jogador nº1</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Cowboys vs Aliens" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/cowboys-aliens.webp" alt="Cowboys vs Aliens">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Cowboys vs Aliens</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Aliens Romulus" data-categoria="ficcao">
+                        <img src="./src/imagens/ficção/ALINE-ROMULUS-ONESHEET-WEB.webp" alt="Aliens Romulus">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Aliens Romulus</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
 
+    <!-- ==================== SEÇÃO ROMANCE ==================== -->
+    <section class="categoria" id="romance">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-heart" style="color: #ff5e00; margin-right: 10px;"></i>Romance</h2>
+                <span class="total-filmes">7 filmes</span>
+            </div>
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-romance">
+                    <div class="filme-card" data-titulo="10 Coisas Que Eu Odeio em Você" data-categoria="romance">
+                        <img src="./src/imagens/romance/10CoisasQueEuOdeioemVocê.webp" alt="10 Coisas Que Eu Odeio em Você">
+                        <div class="filme-info">
+                            <span class="titulo-filme">10 Coisas Que Eu Odeio em Você</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Se Fosse Verdade" data-categoria="romance">
+                        <img src="./src/imagens/romance/esefosseverdade.webp" alt="Se Fosse Verdade">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Se Fosse Verdade</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Amor a Toda Prova" data-categoria="romance">
+                        <img src="./src/imagens/romance/amoratodaprova.webp" alt="Amor a Toda Prova">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Amor a Toda Prova</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Um Lugar Chamado" data-categoria="romance">
+                        <img src="./src/imagens/romance/umlugarchamado.webp" alt="Um Lugar Chamado">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Um Lugar Chamado</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="O Fabuloso Destino de Amélie Poulain" data-categoria="romance">
+                        <img src="./src/imagens/romance/amelie-poulain.webp" alt="O Fabuloso Destino de Amélie Poulain">
+                        <div class="filme-info">
+                            <span class="titulo-filme">O Fabuloso Destino de Amélie Poulain</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Idas e Vindas do Amor" data-categoria="romance">
+                        <img src="./src/imagens/romance/idas-vindas-do-amor.webp" alt="Idas e Vindas do Amor">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Idas e Vindas do Amor</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Orgulho e Preconceito" data-categoria="romance">
+                        <img src="./src/imagens/romance/orgulho-preconceito.webp" alt="Orgulho e Preconceito">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Orgulho e Preconceito</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO SÉRIES ==================== -->
+    <section class="categoria" id="series">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-tv" style="color: #ff5e00; margin-right: 10px;"></i>Séries</h2>
+                <span class="total-filmes">7 séries</span>
+            </div>
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-series">
+                    <div class="filme-card" data-titulo="Gilmore Girls" data-categoria="series">
+                        <img src="./src/imagens/series/gilmorgirl.webp" alt="Gilmore Girls">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Gilmore Girls</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Heartland" data-categoria="series">
+                        <img src="./src/imagens/series/heartland15.webp" alt="Heartland">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Heartland</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="The Walking Dead" data-categoria="series">
+                        <img src="./src/imagens/series/walking2.webp" alt="The Walking Dead">
+                        <div class="filme-info">
+                            <span class="titulo-filme">The Walking Dead</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="The Boys" data-categoria="series">
+                        <img src="./src/imagens/series/TheBoys.webp" alt="The Boys">
+                        <div class="filme-info">
+                            <span class="titulo-filme">The Boys</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Silo" data-categoria="series">
+                        <img src="./src/imagens/series/silo.webp" alt="Silo">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Silo</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Reacher" data-categoria="series">
+                        <img src="./src/imagens/series/reacher.webp" alt="Reacher">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Reacher</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card" data-titulo="Black Summer" data-categoria="series">
+                        <img src="./src/imagens/series/black-summer.webp" alt="Black Summer">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Black Summer</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO ASSISTIDOS ==================== -->
+    <section class="categoria" id="assistidos">
+        <div class="container text-light">
+            <div class="categoria-header">
+                <h2><i class="fas fa-check-circle" style="color: #00ff88; margin-right: 10px;"></i>Assistidos</h2>
+                <span class="total-filmes" id="contador-assistidos">7 filmes</span>
+            </div>
+            <div class="carrossel-wrapper">
+                <button class="btn-scroll btn-scroll-left" onclick="scrollCarrossel(this, 'left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="filmes-scroll" id="scroll-assistidos">
+                    <div class="filme-card assistido" data-titulo="Devoradores de Estrelas" data-categoria="assistidos">
+                        <img src="./src/imagens/ficção/devorradoresDeEstrelas.webp" alt="Devoradores de Estrelas">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Devoradores de Estrelas</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="Avatar 3" data-categoria="assistidos">
+                        <img src="./src/imagens/ficção/avatar3.webp" alt="Avatar 3">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Avatar 3</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="John Wick 4" data-categoria="assistidos">
+                        <img src="./src/imagens/ação/JohnWick4BabaYaga.webp" alt="John Wick 4">
+                        <div class="filme-info">
+                            <span class="titulo-filme">John Wick 4</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="Amor a Toda Prova" data-categoria="assistidos">
+                        <img src="./src/imagens/romance/amoratodaprova.webp" alt="Amor a Toda Prova">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Amor a Toda Prova</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="Aliens Romulus" data-categoria="assistidos">
+                        <img src="./src/imagens/ficção/ALINE-ROMULUS-ONESHEET-WEB.webp" alt="Aliens Romulus">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Aliens Romulus</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="Mestres do Universo" data-categoria="assistidos">
+                        <img src="./src/imagens/ação/heman.webp" alt="Mestres do Universo">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Mestres do Universo</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-card assistido" data-titulo="Orgulho e Preconceito" data-categoria="assistidos">
+                        <img src="./src/imagens/romance/orgulho-preconceito.webp" alt="Orgulho e Preconceito">
+                        <div class="filme-info">
+                            <span class="titulo-filme">Orgulho e Preconceito</span>
+                            <span class="badge-assistido"><i class="fas fa-check"></i> Assistido</span>
+                            <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalFilme">
+                                <i class="fas fa-play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-scroll btn-scroll-right" onclick="scrollCarrossel(this, 'right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL DE DETALHES ==================== -->
+    <div class="modal fade" id="modalFilme" tabindex="-1" aria-labelledby="modalFilmeLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="modalFilmeLabel">
+                        <i class="fas fa-film" style="color: #ff5e00;"></i> 
+                        <span id="modalTitulo">Nome do Filme</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img id="modalImagem" src="" alt="" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 id="modalTituloDetalhe">Título</h4>
+                            <p><strong>Categoria:</strong> <span id="modalCategoria">Ação</span></p>
+                            <p><strong>Ano:</strong> 2024</p>
+                            <p><strong>Duração:</strong> 2h 30min</p>
+                            <p><strong>Sinopse:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-success me-2">
+                                    <i class="fas fa-play"></i> Assistir
+                                </button>
+                                <button class="btn btn-outline-warning">
+                                    <i class="fas fa-plus"></i> Minha Lista
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <br>
-
-    <div class="container text-light" id="aventura">
-        <h2>Aventura</h2>
-    </div>
-
-    <div class="container filmes-container">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/aventura/alertaapocalipse.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/aventura/MazeRunnerCorrerouMorrer.webp" class="img-fluid"
-                    alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/aventura/MortalKombat.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/aventura/osenhordos aneis.webp" class="img-fluid" alt="Responsive image">
-            </div>
-
-        </div>
-    </div>
-
-    <br>
-
-    <div class="container text-light" id="ficcao-cientifica">
-        <h2>Ficção Científica</h2>
-    </div>
-
-    <div class="container filmes-container">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/devorradoresDeEstrelas.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/avatar3.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/passageiros (1).webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/star-wars-force-awakens-off.webp" class="img-fluid"
-                    alt="Responsive image">
-            </div>
-
-        </div>
-    </div>
-
-    <br>
-
-    <div class="container text-light" id="romance">
-        <h2>Romance</h2>
-    </div>
-
-    <div class="container filmes-container">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/romance/10CoisasQueEuOdeioemVocê.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/romance/esefosseverdade.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/romance/amoratodaprova.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/romance/umlugarchamado.webp" class="img-fluid" alt="Responsive image">
-            </div>
-
-        </div>
-    </div>
-
-    <br>
-
-    <div class="container text-light" id="serie1">
-        <h2>Séries</h2>
-    </div>
-
-    <div class="container filmes-container">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/series/gilmorgirl.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/series/heartland15.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/series/walking2.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/series/TheBoys.webp" class="img-fluid" alt="Responsive image">
-            </div>
-
-        </div>
-    </div>
-
-    <br>
-
-    <div class="container text-light">
-        <h2>Assistidos</h2>
-    </div>
-
-    <div class="container filmes-container" id="assistidos">
-        <div class="row">
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/devorradoresDeEstrelas.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ficção/avatar3.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/ação/JohnWick4BabaYaga.webp" class="img-fluid" alt="Responsive image">
-            </div>
-            <div class="col-6 col-md-3">
-                <img src="./src/imagens/romance/amoratodaprova.webp" class="img-fluid" alt="Responsive image">
-            </div>
-
-        </div>
-    </div>
-
-    <br>
-
+    <!-- ==================== FOOTER ==================== -->
     <footer>
-
         <img id="rodape" src="./src/imagens/rodape.webp" alt="Richard Marques programando">
-
         <div class="footer container">
-
             <h3>Richard Marques</h3>
-
             <h4>Desenvolvedor Front-End</h4>
-
             <p class="descricao-footer">
                 Criando interfaces modernas, responsivas e focadas na experiência do usuário.
             </p>
-
             <p class="cta">
                 🚀 Aberto a oportunidades
             </p>
-
             <div class="contato">
-
                 <p>📧 richardmarques.tb@gmail.com</p>
-
                 <p>📱 (48) 99631-7414</p>
-
             </div>
-
             <ul class="redes-sociais-footer">
-
                 <li>
                     <a href="https://www.linkedin.com/in/richard-marques-80b2931b4/" class="linkedin" target="_blank">
-
                         <i class="fab fa-linkedin-in"></i>
-
                     </a>
                 </li>
-
                 <li>
                     <a href="https://wa.me/554896317414" class="whatsapp" target="_blank">
-
                         <i class="fab fa-whatsapp"></i>
-
                     </a>
                 </li>
-
                 <li>
                     <a href="https://github.com/Marques-Richard" class="github" target="_blank">
-
                         <i class="fab fa-github"></i>
-
                     </a>
                 </li>
-
                 <li>
                     <a href="https://www.instagram.com/richard_m_marques" class="instagram" target="_blank">
-
                         <i class="fab fa-instagram"></i>
-
                     </a>
                 </li>
-
             </ul>
-
             <span class="copy">
                 © 2026 Richard Marques • Todos os direitos reservados
             </span>
-
         </div>
-
     </footer>
 
-
-
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+        crossorigin="anonymous">
+    </script>
+    <script src="./src/js/script.js"></script>
 </body>
 
 </html>

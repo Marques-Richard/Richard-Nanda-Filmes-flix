@@ -1,48 +1,70 @@
 /* ===================================== */
-/* RESPONSIVO CELULAR */
+/* RESPONSIVO - TABLETS E CELULARES */
 /* ===================================== */
 
+@media (max-width: 992px) {
+    .carousel-item img {
+        height: 400px;
+    }
+
+    .filme-card {
+        min-width: 180px;
+        max-width: 180px;
+    }
+
+    .filme-card img {
+        height: 260px;
+    }
+}
+
 @media (max-width: 768px) {
-
-    /* BODY */
-    body {
-        overflow-x: hidden;
-    }
-
-    /* TOPO */
-    .nome {
-        padding: 12px;
-    }
-
+    /* HEADER */
     .nome h1 {
-        font-size: 2rem;
-        letter-spacing: 2px;
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    .nome h1 i {
+        font-size: 1.2rem;
     }
 
     /* NAVBAR */
-
     .navbar-brand {
-        font-size: 1rem;
+        font-size: 1.2rem;
     }
 
     .navbar-toggler {
         background-color: #ff5e00;
         border: none;
+        padding: 6px 12px;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.3);
     }
 
     .navbar-collapse {
         margin-top: 15px;
+        background: rgba(20, 20, 20, 0.98);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #333;
     }
 
     .nav-link {
-        padding: 10px 0;
+        padding: 12px 0 !important;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
     }
 
     /* BUSCA */
-
     .d-flex {
         flex-direction: column;
         gap: 10px;
+        margin-top: 10px;
     }
 
     .form-control {
@@ -51,84 +73,145 @@
 
     .btn-outline-success {
         width: 100%;
+        justify-content: center;
     }
 
-    /* CAROUSEL */
-
+    /* CAROUSEL PRINCIPAL */
     .carousel {
-    margin-bottom: 20px;
-}
+        max-width: 100%;
+        border-radius: 0;
+        margin: 0;
+    }
 
     .carousel-item img {
         height: 220px;
-        border-radius: 0;
-        object-position: center;
     }
 
-    /* TÍTULOS */
-
-    .container h2 {
-        font-size: 1.3rem;
-        margin-bottom: 15px;
+    .carousel-indicators button {
+        width: 25px !important;
+        height: 3px !important;
     }
 
-    /* FILMES */
-
-    .row {
-        row-gap: 15px;
+    /* CATEGORIAS */
+    .categoria {
+        padding: 10px 0;
     }
 
-    .col-md-3 {
-        width: 50%;
+    .categoria h2 {
+        font-size: 1.4rem;
+        padding-left: 8px;
+        margin-left: 10px;
     }
 
-    .img-fluid {
+    .categoria-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    /* BOTÕES DE SCROLL */
+    .btn-scroll {
+        width: 30px;
+        height: 60px;
+        font-size: 1rem;
+        opacity: 0.7 !important;
+        pointer-events: auto !important;
+        background: rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-scroll-left {
+        left: 0;
+    }
+
+    .btn-scroll-right {
+        right: 0;
+    }
+
+    .carrossel-wrapper {
+        gap: 0;
+    }
+
+    .total-filmes {
+        font-size: 0.8rem;
+        padding: 3px 12px;
+    }
+
+    /* CARDS */
+    .filme-card {
+        min-width: 150px;
+        max-width: 150px;
         border-radius: 8px;
     }
 
-    .img-fluid:hover {
-        transform: scale(1.03);
+    .filme-card img {
+        height: 220px;
+    }
+
+    .filme-card:hover {
+        transform: scale(1.05) translateY(-5px);
+    }
+
+    .filme-info {
+        padding: 30px 10px 12px;
+    }
+
+    .titulo-filme {
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+    }
+
+    .btn-detalhes {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+    }
+
+    .badge-assistido {
+        font-size: 0.65rem;
+        padding: 2px 10px;
+    }
+
+    /* MODAL */
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+
+    .modal-body h4 {
+        font-size: 1.2rem;
+        margin-top: 15px;
     }
 
     /* FOOTER */
-
     footer {
-        margin-top: 50px;
-    }
-
-    #rodape {
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        opacity: 0.10;
+        margin-top: 40px;
+        min-height: 400px;
     }
 
     .footer {
-        padding: 40px 15px;
+        min-height: 400px;
+        padding: 30px 15px;
     }
 
     .footer h3 {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
     }
 
     .footer h4 {
-        font-size: 0.95rem;
+        font-size: 1rem;
     }
 
     .descricao-footer {
         font-size: 0.9rem;
-        line-height: 1.5;
-    }
-
-    .cta {
-        font-size: 1rem;
+        padding: 0 10px;
     }
 
     .contato p {
         font-size: 0.9rem;
     }
-
-    /* REDES SOCIAIS */
 
     .redes-sociais-footer {
         gap: 12px;
@@ -142,11 +225,42 @@
         font-size: 18px;
     }
 
-    /* COPYRIGHT */
-
     .copy {
-        text-align: center;
         font-size: 0.75rem;
-        line-height: 1.5;
+        margin-top: 25px;
+    }
+
+    #rodape {
+        opacity: 0.08;
+        object-position: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .filme-card {
+        min-width: 130px;
+        max-width: 130px;
+    }
+
+    .filme-card img {
+        height: 190px;
+    }
+
+    .nome h1 {
+        font-size: 1.4rem;
+    }
+
+    .categoria h2 {
+        font-size: 1.2rem;
+    }
+
+    .carousel-item img {
+        height: 180px;
+    }
+
+    .btn-scroll {
+        width: 25px;
+        height: 50px;
+        font-size: 0.8rem;
     }
 }
