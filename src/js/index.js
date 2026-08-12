@@ -1,36 +1,29 @@
 // =====================================
-// FUNÇÃO PARA ROLAR O CARROSSEL
+// FUNÇÃO PARA ROLAR O CARROSSEL - VERSÃO GARANTIDA
 // =====================================
 
 function scrollCarrossel(botao, direcao) {
-    // Encontra o container de scroll mais próximo
-    const wrapper = botao.closest('.carrossel-wrapper');
-    if (!wrapper) {
-        console.error('Wrapper não encontrado!');
-        return;
-    }
-    
+    // Pega o container pai
+    const wrapper = botao.parentElement;
     const scrollContainer = wrapper.querySelector('.filmes-scroll');
+    
     if (!scrollContainer) {
-        console.error('Container de scroll não encontrado!');
+        console.error('Container não encontrado');
         return;
     }
     
-    // Calcula a largura do card + gap
+    // Calcula a largura para rolar (2 cards)
     const primeiroCard = scrollContainer.querySelector('.filme-card');
-    if (!primeiroCard) {
-        console.error('Nenhum card encontrado!');
-        return;
-    }
+    if (!primeiroCard) return;
     
-    const cardWidth = primeiroCard.offsetWidth;
-    const gap = 15;
-    const scrollAmount = (cardWidth + gap) * 2;
+    const cardLargura = primeiroCard.offsetWidth + 15; // 15px é o gap
+    const rolar = cardLargura * 2;
     
+    // Rola
     if (direcao === 'left') {
-        scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        scrollContainer.scrollLeft -= rolar;
     } else {
-        scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        scrollContainer.scrollLeft += rolar;
     }
 }
 
@@ -104,7 +97,7 @@ document.querySelectorAll('.btn-detalhes').forEach(botao => {
     botao.addEventListener('click', function() {
         const card = this.closest('.filme-card');
         if (!card) return;
-        
+
         const titulo = card.getAttribute('data-titulo') || 'Título não disponível';
         const categoria = card.getAttribute('data-categoria') || 'categoria';
         const imagem = card.querySelector('img')?.src || '';
@@ -114,7 +107,7 @@ document.querySelectorAll('.btn-detalhes').forEach(botao => {
         document.getElementById('modalTituloDetalhe').textContent = titulo;
         document.getElementById('modalImagem').src = imagem;
         document.getElementById('modalImagem').alt = alt;
-        
+
         const categorias = {
             'acao': 'Ação',
             'aventura': 'Aventura',
@@ -209,39 +202,70 @@ if ('IntersectionObserver' in window) {
 }
 
 // =====================================
-// VERIFICAR BOTÕES DE SCROLL
-// =====================================
-
-function verificarScrollButtons() {
-    document.querySelectorAll('.carrossel-wrapper').forEach(wrapper => {
-        const scrollContainer = wrapper.querySelector('.filmes-scroll');
-        const leftBtn = wrapper.querySelector('.btn-scroll-left');
-        const rightBtn = wrapper.querySelector('.btn-scroll-right');
-        
-        if (scrollContainer && leftBtn && rightBtn) {
-            const hasScroll = scrollContainer.scrollWidth > scrollContainer.clientWidth;
-            if (window.innerWidth <= 768) {
-                leftBtn.style.display = hasScroll ? 'flex' : 'none';
-                rightBtn.style.display = hasScroll ? 'flex' : 'none';
-            } else {
-                leftBtn.style.display = 'flex';
-                rightBtn.style.display = 'flex';
-            }
-        }
-    });
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    verificarScrollButtons();
-    window.addEventListener('resize', verificarScrollButtons);
-    console.log('🚀 FR-flix carregado com sucesso!');
-    console.log(`📊 Total de filmes: ${document.querySelectorAll('.filme-card').length}`);
-});
-
-// =====================================
 // PREVENT DEFAULT LINKS VAZIOS
 // =====================================
 
 document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener('click', (e) => e.preventDefault());
 });
+
+console.log('🚀 FR-flix carregado com sucesso!');
+console.log(`📊 Total de filmes: ${document.querySelectorAll('.filme-card').length}`);
+
+
+
+
+
+
+// =====================================
+// CARROSSEL INFINITO - CLONE DOS CARDS
+// =====================================
+
+function carrosselInfinito() {
+    // Pega todos os carrosséis
+    const carrosseis = document.querySelectorAll('.filmes-scroll');
+    
+    carrosseis.forEach(carrossel => {
+        // Pega todos os cards do carrossel
+        const cards = carrossel.querySelectorAll('.filme-card');
+        if (cards.length === 0) return;
+        
+        // Clona os cards para criar o efeito infinito
+        cards.forEach(card => {
+            const clone = card.cloneNode(true);
+            carrossel.appendChild(clone);
+        });
+        
+        // Ajusta a posição inicial para o meio
+        const cardWidth = cards[0].offsetWidth + 15;
+        const scrollAmount = cardWidth * cards.length;
+        carrossel.scrollLeft = scrollAmount / 2;
+        
+        // Função para loop infinito
+        function verificarLoop() {
+            const maxScroll = carrossel.scrollWidth - carrossel.clientWidth;
+            
+            // Se chegou no final, volta para o início suavemente
+            if (carrossel.scrollLeft >= maxScroll - 10) {
+                carrossel.scrollTo({
+                    left: carrossel.scrollWidth / 2 - carrossel.clientWidth,
+                    behavior: 'auto'
+                });
+            }
+            
+            // Se chegou no início, vai para o final
+            if (carrossel.scrollLeft <= 10) {
+                carrossel.scrollTo({
+                    left: carrossel.scrollWidth / 2,
+                    behavior: 'auto'
+                });
+            }
+        }
+        
+        // Verifica a cada 100ms
+        setInterval(verificarLoop, 100);
+    });
+}
+
+// Executa após a página carregar
+document.addEventListener('DOMContentLoaded', carrosselInfinito);
